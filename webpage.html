@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h2 {
+            color: #880e4f; 
+            margin: 20px 0;
+            text-align: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid #e91e63;
+            background-color: #f8bbd0;
+            padding: 10px;
+        }
+        form {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 5px;
+        }
+        .row-label {
+            background-color: #e91e63;
+            color: white;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            border: 1px solid #e91e63;
+        }
+        .row-input {
+            background-color: white;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #e91e63;
+        }
+        input, output {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            margin: 0;
+        }
+        input[type="submit"] {
+            grid-column: 1 / span 2;
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Bill Calculator</h2>
+    <div class="container">
+        <form onsubmit="return calculateTotalPrice()">
+
+            <label class="row-label" for="productName">Product Name</label>
+            <div class="row-input">
+                <input type="text" 
+                       id="productName" 
+                       placeholder="Product Name" 
+                       required>
+            </div>
+
+            <label class="row-label" for="price">Product Price in Rs.</label>
+            <div class="row-input">
+                <input type="number" 
+                       id="price" 
+                       placeholder="Product Price" 
+                       required>
+            </div>
+
+            <label class="row-label" for="qty">Quantity</label>
+            <div class="row-input">
+                <input type="number" 
+                       id="qty" 
+                       placeholder="Enter quantity" 
+                       min="1" 
+                       required>
+            </div>
+
+            <label class="row-label" for="totalprice">Total Price in Rs.</label>
+            <div class="row-input">
+                <output id="totalprice" name="totalprice"></output>
+            </div>
+
+            <input type="submit" id="submit" value="Submit">
+        </form>
+    </div>
+
+    <script>
+        function calculateTotalPrice() {
+            const price = document.getElementById('price').value;
+            const quantity = document.getElementById('qty').value;
+            const outputElement = document.getElementById('totalprice');
+
+            const numPrice = parseFloat(price);
+            const numQuantity = parseInt(quantity);
+
+            if (!isNaN(numPrice) && numPrice >= 0 && !isNaN(numQuantity) && numQuantity >= 1) {
+                const totalPrice = numPrice * numQuantity;
+                
+                outputElement.value = totalPrice.toFixed(2);
+            } else {
+                outputElement.value = '';
+            }
+            
+            return false;
+        }
+    </script>
+
+</body>
+</html>
